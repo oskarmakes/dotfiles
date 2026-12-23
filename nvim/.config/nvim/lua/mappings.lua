@@ -151,3 +151,15 @@ end, { desc = "Preview hunk" })
 map("n", "<leader>hb", function()
   require("gitsigns").blame_line { full = true }
 end, { desc = "Blame line" })
+map("n", "<leader>hB", function()
+  require("gitsigns").toggle_current_line_blame()
+end, { desc = "Toggle inline blame" })
+map("n", "<leader>ga", function()
+  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == "gitsigns-blame" then
+      vim.api.nvim_win_close(win, true)
+      return
+    end
+  end
+  require("gitsigns").blame()
+end, { desc = "Annotate file (git blame)" })
