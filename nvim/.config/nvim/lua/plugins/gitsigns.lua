@@ -8,7 +8,7 @@ return {
         delete = { text = "󰍵" },
         changedelete = { text = "󱕖" },
       },
-      current_line_blame = true,
+      current_line_blame = false, -- toggle with <leader>hB
       current_line_blame_opts = {
         delay = 300,
       },
